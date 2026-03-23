@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оставьте отзыв</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; background: #f4f4f9; }
+        .card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); display: inline-block; }
+        h1 { color: #333; }
+        .stars { font-size: 40px; cursor: pointer; color: #ccc; margin: 20px 0; }
+        .stars span:hover, .stars span.active { color: #ffcc00; }
+        #btn { display: none; padding: 15px 30px; font-size: 18px; color: white; border: none; border-radius: 5px; cursor: pointer; text-decoration: none; }
+        .good { background: #28a745; } /* Зеленая кнопка */
+        .bad { background: #dc3545; }  /* Красная кнопка */
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Как вам наш сервис?</h1>
+    <p>Поставьте оценку от 1 до 5:</p>
+    
+    <div class="stars" id="star-rating">
+        <span data-v="1">★</span><span data-v="2">★</span><span data-v="3">★</span><span data-v="4">★</span><span data-v="5">★</span>
+    </div>
+
+    <a id="btn" href="#" target="_blank">Продолжить</a>
+</div>
+
+<script>
+    const stars = document.querySelectorAll('.stars span');
+    const btn = document.getElementById('btn');
+    
+    // ССЫЛКИ: ЗАМЕНИТЕ НА СВОИ!
+    const http://lgpk.by/ = "https://yandex.ru"; // Ссылка на Яндекс/Google Карты
+    const http://lgpk.by/ = "https://wa.me"; // Ваш WhatsApp
+
+    stars.forEach(star => {
+        star.onclick = function() {
+            let val = parseInt(this.getAttribute('data-v'));
+            
+            // Подсветка звезд
+            stars.forEach(s => s.classList.remove('active'));
+            for(let i=0; i<val; i++) stars[i].classList.add('active');
+
+            // Логика кнопки
+            btn.style.display = "inline-block";
+            if (val >= 4) {
+                btn.innerText = "Оставить отзыв на Картах";
+                btn.className = "good";
+                btn.href = http://lgpk.by/;
+            } else {
+                btn.innerText = "Написать руководителю";
+                btn.className = "bad";
+                btn.href = 375447198072;
+            }
+        };
+    });
+</script>
+
+</body>
+</html>
